@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ksyncode Guest House — Balikpapan</title><meta name="description" content="Jelajahi kamar dan simulasi pemesanan per jam, harian, atau bulanan di ksyncode Guest House Balikpapan.">
+<link rel="preload" href="font.woff2" as="font" crossorigin><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section class="hero" id="awal">
+<div id="slides"><img src="0.webp" alt="Halaman kolam ksyncode" class="active" fetchpriority="high"></div>
+<header><a href="#awal" class="brand"><svg viewBox="0 0 64 60" width="54" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M17 34a15 15 0 0130 0M32 4v7M17 8l4 6M6 19l6 4M2 34h7M47 8l-4 6M58 19l-6 4M62 34h-7M4 43q7-6 14 0t14 0 14 0 14 0M10 52q6-4 12 0t12 0 12 0 8 0"/></svg><span>ksyncode<small>GUEST HOUSE</small></span></a>
+<nav id="nav"><a href="#kamar">Kamar</a><a href="#fasilitas">Fasilitas</a><a href="#lokasi">Lokasi</a><a href="#faq">FAQ</a></nav>
+<button class="glass" onclick="orders()"><i data-i="bag"></i> Pesananku</button><button class="mobile" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button></header>
+<div class="intro"><div class="place"><i data-i="pin"></i> Balikpapan, Kalimantan Timur</div>
+<h1>Singgah dulu.</h1><p>Butuh kamar beberapa jam, semalam,<br>atau sebulan? Kamu yang tentukan.</p></div>
+<div id="controls"><button onclick="gallery(slide)" class="photo"><i data-i="grid"></i> Lihat foto</button><button aria-label="Foto sebelumnya" onclick="move(-1)">‹</button><button aria-label="Foto berikutnya" onclick="move(1)">›</button></div>
+</section>
+<form id="book">
+<div class="tabs"><button type="button" onclick="mode(0)"><i data-i="clock"></i>Per jam</button><button type="button" onclick="mode(1)"><i data-i="moon"></i>Harian</button><button type="button" onclick="mode(2)"><i data-i="cal"></i>Bulanan</button></div>
+<div class="fields"><label><span><i data-i="cal"></i>Check-in</span><input type="date" id="day" required></label>
+<label id="timeLabel"><span><i data-i="clock"></i>Jam masuk</span><select id="hour"></select></label>
+<label id="durLabel"><span><i data-i="clock"></i>Durasi</span><select id="dur"></select></label>
+<label id="endLabel"><span><i data-i="cal"></i>Check-out</span><input type="date" id="end" required></label>
+<label><span><i data-i="person"></i>Tamu</span><select id="guests"><option value="1">1 tamu</option><option value="2">2 tamu</option><option value="3">3 tamu</option></select></label>
+<button class="cta"><i data-i="search"></i>Cek kamar</button></div>
+<div id="hint" aria-live="polite"></div></form>
+<section class="wrap" id="kamar"><div class="row"><h2>Pilih kamarmu</h2><button class="line" onclick="compare()">Bandingkan kamar</button></div>
+<div class="show"><button id="preview"></button><div id="roomList"></div></div></section>
+<section id="fasilitas"><div><h2>Di luar kamar</h2><p>Ngopi di teras sambil nunggu jemputan, atau buka laptop di meja panjang dekat dapur.</p>
+<details open><summary>Kolam renang</summary>Terbuka pukul 06.00–20.00 WITA. Handuk kolam tersedia di resepsionis.</details>
+<details><summary>Dapur dan ruang makan</summary>Kulkas bersama, kompor, alat makan, kopi dan air minum tersedia sepanjang hari. Tulis nama pada makananmu.</details>
+<details><summary>Kerja dan laundry</summary>Wi-Fi di seluruh area. Paket bulanan termasuk laundry 4 kg per minggu dan bersih kamar dua kali seminggu.</details>
+<details><summary>Parkir dan titip barang</summary>Parkir motor gratis. Slot mobil terbatas, cantumkan permintaan saat pesan. Titip koper gratis pada hari kedatangan dan kepulangan.</details></div><button onclick="gallery(4)"><img src="4.webp" loading="lazy" alt="Lihat area kolam"></button></section>
+<section class="wrap split" id="lokasi"><div><h2>Sekitar Klandasan</h2><p>Balikpapan Kota, Kalimantan Timur</p><a class="line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Klandasan+Ulu+Balikpapan">Buka area di Google Maps</a></div><div><p>Untuk sore di tepi laut, coba Pantai Kemala. Kalau mau cari oleh-oleh, mampir ke Pasar Inpres Kebun Sayur.</p><p>Datang lewat Bandara Sepinggan? Pilih jemput bandara saat pesan dan tulis nomor penerbangan di catatan.</p><small>Lokasi ilustratif. Peta menunjukkan kawasan, bukan alamat penginapan.</small></div></section>
+<section class="wrap split" id="faq"><h2>Sebelum datang</h2><div>
+<details><summary>Jam berapa bisa masuk?</summary>Harian dan bulanan mulai 14.00, keluar paling lambat 12.00 WITA. Untuk sewa per jam, pilih jam masuk dan durasi 1–12 jam. Boleh lewat tengah malam.</details>
+<details><summary>Bagaimana hitungan bulanan?</summary>Sampai tanggal yang sama bulan berikutnya, atau hari terakhir jika tanggalnya tidak ada. Listrik, air, Wi-Fi dan laundry termasuk. Deposit Rp500.000 dikembalikan setelah pemeriksaan kamar jika tidak ada kerusakan.</details>
+<details><summary>Bisa ubah atau batalkan pesanan?</summary>Buka Pesananku sebelum waktu masuk untuk ganti jadwal atau membatalkan gratis. Harga dihitung ulang saat jadwal berubah.</details>
+<details><summary>Apa aturan menginapnya?</summary>Siapkan identitas tamu utama saat datang. Anak ikut dihitung dalam kapasitas kamar. Kamar bebas asap rokok. Hewan peliharaan belum diperbolehkan. Jaga ketenangan pukul 22.00–07.00.</details>
+<details><summary>Ada akses tanpa tangga?</summary>Kamar Teduh dan Taman ada di lantai dasar. Pintu kamar mandi memiliki ambang dan belum dilengkapi pegangan. Kamar Serambi hanya bisa dicapai lewat tangga.</details>
+</div></section></main>
+<footer><strong>ksyncode Guest House</strong><span>Demo portofolio · <a href="foto.txt" target="_blank">Foto Unsplash</a> dan harga simulasi</span><a href="#awal">Kembali ke atas</a></footer>
+<dialog id="panel" aria-labelledby="title"><div class="row"><h3 id="title"></h3><button class="close" aria-label="Tutup" onclick="panel.close()">×</button></div><div id="body"></div></dialog>
+<script src="app.js"></script></body></html>
